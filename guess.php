@@ -29,15 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['guess'])) {
             <button type="submit">Guess</button>
         </form>
         
-        <?php if (!empty($message)) {
-            $msgClass = '';
-            if (stripos($message, 'up') !== false) $msgClass = 'up';
-            elseif (stripos($message, 'down') !== false) $msgClass = 'down';
-            elseif (stripos($message, 'correct') !== false) $msgClass = 'correct';
-            else $msgClass = 'error';
-        ?>
-            <div class="message <?php echo $msgClass; ?>">
-                <?php echo htmlspecialchars($message); ?>
+        <?php if (!empty($message)) { ?>
+            <div class="message">
+                <?php echo $message; ?>
             </div>
         <?php } ?>
     </div>
