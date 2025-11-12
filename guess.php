@@ -1,7 +1,7 @@
 <?php
+include_once 'function.php';
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,17 +21,9 @@
             <button type="submit">Guess</button>
         </form>
         
-        <?php if (!empty($message)): ?>
-            <div class="message <?php 
-                if (strpos($message, 'up') !== false) echo 'up';
-                elseif (strpos($message, 'down') !== false) echo 'down';
-                elseif (strpos($message, 'correct') !== false) echo 'correct';
-                else echo 'error';
-            ?>">
-                <?php echo htmlspecialchars($message); ?>
+
             </div>
-        <?php endif; ?>
-    </div>
+
 </body>
 </html>
 
