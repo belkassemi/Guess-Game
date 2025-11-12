@@ -1,6 +1,15 @@
 <?php
 include_once 'function.php';
 
+
+$message = '';
+$game = new guess();
+
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['guess'])) {
+    $user_guess = $_POST['guess'];
+        $message = $game->check_guess($user_guess);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,6 +18,7 @@ include_once 'function.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guess Game</title>
     <style>
+
     </style>
 </head>
 <body>
@@ -21,9 +31,12 @@ include_once 'function.php';
             <button type="submit">Guess</button>
         </form>
         
-
+        <?php if (!empty($message)) { ?>
+            <div class="message">
+                <?php echo $message; ?>
             </div>
-
+        <?php } ?>
+    </div>
 </body>
 </html>
 

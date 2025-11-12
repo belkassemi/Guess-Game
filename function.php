@@ -5,7 +5,7 @@
 class guess {
     public $random_number;
     public $namber_siser;
-    public $max_try = 7;
+    public $max_try = 10;
     public function __construct(){
 if(!isset($_SESSION['random_number'])){
     $this->random_number = mt_rand(1,100);
